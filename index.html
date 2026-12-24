@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Resume Analyzer</title>
+<style>
+:root{color-scheme:light dark}
+body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:20px}
+textarea{width:100%;box-sizing:border-box;height:170px;padding:10px;font:inherit;border-radius:8px}
+button{padding:10px 16px;margin:8px 8px 0 0;border:0;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer}
+button:disabled{opacity:.5}
+pre{white-space:pre-wrap;word-wrap:break-word;font:inherit;margin-top:20px}
+</style>
+</head>
+<body>
+<h1>AI Resume Analyzer</h1>
+<p>Resume aur job description paste karo. AI features me ye text Groq API ko bheja jata hai.</p>
+<label for="resume">Resume</label><textarea id="resume"></textarea>
+<label for="jd">Job Description</label><textarea id="jd"></textarea>
+<button onclick="run('match')">Match Score</button>
+<button onclick="run('suggest')">AI Suggestions</button>
+<button onclick="run('questions')">Interview Questions</button>
+<pre id="out" aria-live="polite"></pre>
+<script>
+async function run(type){
+  const out=document.getElementById('out'),btns=document.querySelectorAll('button');
+  btns.forEach(b=>b.disabled=true); out.textContent='Thoda wait karo...';
+  try{
+    const res=await fetch('/api/'+type,{method:'POST',body:new URLSearchParams({
+      resume:document.getElementById('resume').value,jd:document.getElementById('jd').value})});
+    out.textContent=await res.text();
+  }catch(e){out.textContent='Server se connect nahi hua.'}
+  btns.forEach(b=>b.disabled=false);
+}
+</script>
+</body>
+</html>
