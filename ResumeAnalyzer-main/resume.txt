@@ -1,0 +1,8 @@
+Name: Rahul Sharma
+Education: BCA, 2026
+
+Skills: Java, OOP, Collections, SQL, MySQL, HTML, CSS, Git
+
+Projects:
+Library Management System using Java and MySQL.
+Student Record App using Java Collections and file handling.

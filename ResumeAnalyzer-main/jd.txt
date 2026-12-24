@@ -1,0 +1,5 @@
+Job Title: Junior Java Developer
+
+Requirements:
+Java, OOP, Collections, SQL, Spring Boot, REST API, Git, Hibernate
+Good problem solving and communication skills.
